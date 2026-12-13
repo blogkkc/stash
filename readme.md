@@ -1,0 +1,71 @@
+# stash
+
+Self-maintained Stash (Clash) profile + remote rule sets for an overseas
+(inbound / 回国) setup. No third-party rule sets are used. Every domain
+here was added on purpose.
+
+**This repo is the source of truth** for the Stash setup — edit
+`rules/*.conf` here directly. (The Surge counterpart lives in
+[blogkkc/surge](https://github.com/blogkkc/surge); the two repos are
+maintained independently.)
+
+## Files
+
+| File | Policy in Stash | What goes in it |
+| --- | --- | --- |
+| `rules/my-direct.conf` | `DIRECT` | Residence-country local services, Apple, Microsoft system services |
+| `rules/reject.conf` | `REJECT` | Ad / tracking domains, Douyin ad SDK |
+| `rules/ai.conf` | `AI` | OpenAI, Claude, Gemini (DOMAIN rules only), Copilot, Perplexity, Grok, etc. |
+| `rules/us.conf` | `School` (US by default) | Microsoft 365 mail + sign-in, US colleges (jjc.edu, lanecc.edu, northampton.edu), Duo MFA, business mail — must leave from a US IP or Microsoft revokes the session |
+| `rules/china.conf` | `China` | Mainland services geo-blocked or degraded abroad (Bilibili, iQiyi, Youku, Tencent Video, NetEase Cloud Music, Mango TV, CCTV, Weibo, Zhihu, Xiaohongshu, linux.do, V2EX...) |
+| `rules/douyin.conf` | `China` | Douyin API + video CDN (amemv.com, douyinvod.com, aweme.snssdk.com) — Douyin modifies IP, so these follow the China group |
+
+Telegram, WhatsApp, TikTok, Netflix, Disney+ and X are intentionally
+**not** listed anywhere: they fall through to the profile's last rule,
+`MATCH,DIRECT`.
+
+## Rule format
+
+One rule per line, no policy in the `.conf` files — the `RULE-SET` line
+in `stash.yaml` decides where a whole set goes. The files are loaded as
+classical text rule-providers:
+
+```
+DOMAIN-SUFFIX, example.com
+DOMAIN, api.example.com
+IP-CIDR, 1.2.3.0/24, no-resolve
+```
+
+- Prefer `DOMAIN-SUFFIX` for a whole service, `DOMAIN` when only one
+  subdomain should move (e.g. `v.qq.com`, `music.163.com`,
+  `gemini.google.com` — never pull all of `qq.com` / `google.com` in).
+- A domain suffix may live in **only one** list. First match wins, and
+  the profile order is: my-direct, reject, ai, us, china, douyin.
+
+## Setup
+
+1. This repo is public; `stash.yaml` already points at the raw URLs of
+   the rule sets in `rules/`.
+2. Add your proxy nodes: uncomment the `proxy-providers` block in
+   `stash.yaml` and paste your subscription URL, paste node mappings
+   under `proxies:`, or use Stash's override feature.
+   **Never commit a real subscription URL or node credentials.**
+   Node names matter: region groups match on name (HK / SG / JP / US /
+   TW / CN).
+3. In Stash: add a config from URL →
+   `https://raw.githubusercontent.com/blogkkc/stash/main/stash.yaml`.
+   Rule providers auto-update every 24h.
+
+## Maintenance
+
+- Missed a domain? Check the app's activity log, add one line to the
+  right list, commit. Git history is the changelog and the rollback.
+- Site broke after a Reject change? Comment the line out with `#` first.
+- `scripts/validate.py` (also run by GitHub Actions on every push)
+  checks line format, cross-list duplicates, rules shadowed by an
+  earlier `DOMAIN-SUFFIX`, and that `stash.yaml` references every list
+  once, in profile order:
+
+```
+python3 scripts/validate.py
+```
