@@ -13,6 +13,9 @@ Checks:
   4. stash.yaml references every rules/*.conf exactly once, in profile
      order, as classical rule-providers via this repo's raw URLs -- so
      a rename cannot silently break the profile.
+  5. stash.yaml keeps the GEOIP rules MY,DIRECT / US,DIRECT / CN,China
+     in that order before MATCH, and geoip/Country.mmdb (MY+US+CN)
+     exists in this repo.
 
 Usage: python3 scripts/validate.py [repo-root]
 """
@@ -104,6 +107,13 @@ if conf.exists():
         errors.append(
             f"stash.yaml: RULE-SET order {referenced} != "
             f"profile order {expected}")
+    geoip_rules = re.findall(r"-\s*GEOIP,([A-Z]{2}),([A-Za-z]+)", text)
+    if geoip_rules != [("MY", "DIRECT"), ("US", "DIRECT"), ("CN", "China")]:
+        errors.append(
+            f"stash.yaml: GEOIP rules {geoip_rules} != "
+            "[MY,DIRECT / US,DIRECT / CN,China]")
+    if not (ROOT / "geoip" / "Country.mmdb").exists():
+        errors.append("geoip/Country.mmdb: missing")
 else:
     errors.append("stash.yaml: missing")
 
