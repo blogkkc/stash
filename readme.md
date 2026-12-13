@@ -55,6 +55,12 @@ IP-CIDR, 1.2.3.0/24, no-resolve
 3. In Stash: add a config from URL →
    `https://raw.githubusercontent.com/blogkkc/stash/main/stash.yaml`.
    Rule providers auto-update every 24h.
+4. Set the GeoIP database: Settings → More Settings → GEOIP DATABASE,
+   paste `https://raw.githubusercontent.com/blogkkc/stash/main/geoip/Country.mmdb`
+   and enable Auto Update. This repo's own MY+US+CN database; details
+   in [`geoip/README.md`](geoip/README.md). `stash.yaml` routes
+   `GEOIP,MY,DIRECT`, `GEOIP,US,DIRECT`, `GEOIP,CN,China` before
+   `MATCH,DIRECT`.
 
 ## Maintenance
 

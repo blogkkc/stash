@@ -232,7 +232,12 @@ rules:
   - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
   - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
   - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
-  # Everything else with a Chinese IP -> China group
+  # GeoIP (self-built MY+US+CN database, geoip/Country.mmdb; set its URL
+  # in Stash Settings -> More Settings -> GEOIP DATABASE, see geoip/README.md):
+  # MY/US direct, CN -> China group. GEOIP,US is DIRECT on purpose: US
+  # college mail already goes via us.conf/School by domain.
+  - GEOIP,MY,DIRECT
+  - GEOIP,US,DIRECT
   - GEOIP,CN,China
   # Catch-all: direct abroad
   - MATCH,DIRECT
