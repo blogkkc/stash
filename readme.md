@@ -4,25 +4,32 @@ Self-maintained Stash (Clash) profile + remote rule sets for an overseas
 (inbound / 回国) setup. No third-party rule sets are used. Every domain
 here was added on purpose.
 
+199 rules across 6 rule sets (my-direct 38, reject 38, ai 29, us 24,
+china 67, douyin 3). Import:
+`https://raw.githubusercontent.com/blogkkc/stash/main/stash.yaml`
+(rule providers auto-update every 24h).
+
 **This repo is the source of truth** for the Stash setup — edit
 `rules/*.conf` here directly. (The Surge counterpart lives in
 [blogkkc/surge](https://github.com/blogkkc/surge); the two repos are
-maintained independently.)
+maintained independently; the second Surge profile lives in
+[blogkkc/surge-conf](https://github.com/blogkkc/surge-conf).)
 
 ## Files
 
 | File | Policy in Stash | What goes in it |
 | --- | --- | --- |
-| `rules/my-direct.conf` | `DIRECT` | Residence-country local services, Apple, Microsoft system services |
+| `rules/my-direct.conf` | `DIRECT` | Residence-country local services (Malaysia), WhatsApp, Apple, Microsoft system services |
 | `rules/reject.conf` | `REJECT` | Ad / tracking domains, Douyin ad SDK |
 | `rules/ai.conf` | `AI` | OpenAI, Claude, Gemini (DOMAIN rules only), Copilot, Perplexity, Grok, etc. |
 | `rules/us.conf` | `School` (US by default) | Microsoft 365 mail + sign-in, US colleges (jjc.edu, lanecc.edu, northampton.edu), Duo MFA, business mail — must leave from a US IP or Microsoft revokes the session |
 | `rules/china.conf` | `China` | Mainland services geo-blocked or degraded abroad (Bilibili, iQiyi, Youku, Tencent Video, NetEase Cloud Music, Mango TV, CCTV, Weibo, Zhihu, Xiaohongshu, linux.do, V2EX...) |
 | `rules/douyin.conf` | `China` | Douyin API + video CDN (amemv.com, douyinvod.com, aweme.snssdk.com) — Douyin modifies IP, so these follow the China group |
 
-Telegram, WhatsApp, TikTok, Netflix, Disney+ and X are intentionally
+Telegram, TikTok, Netflix, Disney+ and X are intentionally
 **not** listed anywhere: they fall through to the profile's last rule,
-`MATCH,DIRECT`.
+`MATCH,DIRECT`. WhatsApp is listed in `my-direct.conf`
+(`whatsapp.com`, `whatsapp.net`, `wa.me`, DIRECT in Malaysia).
 
 ## Rule format
 
