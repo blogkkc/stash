@@ -2,7 +2,8 @@
 
 Self-maintained Stash (Clash) profile + remote rule sets for an overseas
 (inbound / 回国) setup. No third-party rule sets are used. Every domain
-here was added on purpose.
+here was added on purpose. Converted third-party overrides in
+`overrides/` are credited in [`NOTICE`](NOTICE).
 
 199 rules across 6 rule sets (my-direct 38, reject 38, ai 29, us 24,
 china 67, douyin 3). Import:
@@ -68,6 +69,16 @@ IP-CIDR, 1.2.3.0/24, no-resolve
    in [`geoip/README.md`](geoip/README.md). `stash.yaml` routes
    `GEOIP,MY,DIRECT`, `GEOIP,US,DIRECT`, `GEOIP,CN,China` before
    `MATCH,DIRECT`.
+
+## Overrides
+
+Optional `.stoverride` files, imported separately from the profile
+(Configuration → Override → add from URL). They need MitM enabled with
+a trusted CA certificate to take effect.
+
+| File | What it does | Import URL |
+| --- | --- | --- |
+| `overrides/http-18-tll-ad.stoverride` | 天撸啦 ad-free: `reject-dict` (200 + `{}`) for the `site_conf` / `ads_list` endpoints on `*.top` hosts. Converted from fishdown's rewrite; see [`NOTICE`](NOTICE). MitM scope is `*.top:*` (all `.top` hosts, all ports), as in the source — disable the override if that is too broad. | `https://raw.githubusercontent.com/blogkkc/stash/main/overrides/http-18-tll-ad.stoverride` |
 
 ## Maintenance
 

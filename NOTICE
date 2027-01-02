@@ -1,0 +1,17 @@
+Third-party material in this repository
+=======================================
+
+The rule sets in rules/ and the profile in stash.yaml are maintained by
+the repository owner. The converted override below is third-party work:
+it is not covered by any licence granted for this repository, rights
+remain with the original author, and it will be removed on request.
+
+overrides/http-18-tll-ad.stoverride
+  Converted to a Stash override from fishdown's rewrite
+  "天撸啦 porn" (Adfree).
+  Author: fishdown (https://t.me/Tianlulatv)
+  Source: https://raw.githubusercontent.com/fishdown/Ggsddu/refs/heads/master/Js/http-18-tll-ad.js
+  Icon:   https://raw.githubusercontent.com/fishdown/Icon/refs/heads/master/app/tianll.png
+  The source contains no script logic, only a reject-dict rewrite for
+  the site_conf / ads_list endpoints on *.top hosts; the conversion
+  keeps that pattern and hostname scope, expressed in Stash syntax.

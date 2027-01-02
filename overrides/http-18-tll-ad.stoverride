@@ -1,0 +1,21 @@
+# Converted to a Stash override from fishdown/Ggsddu Js/http-18-tll-ad.js
+# Original author: fishdown (https://t.me/Tianlulatv)
+# Source: https://raw.githubusercontent.com/fishdown/Ggsddu/refs/heads/master/Js/http-18-tll-ad.js
+# The source file contains no script logic, only a reject-dict rewrite
+# for the site_conf / ads_list endpoints on *.top hosts, so no
+# script-providers are needed. Requires MitM enabled with a trusted CA.
+
+name: 天撸啦 porn
+desc: Adfree
+author: fishdown
+icon: https://raw.githubusercontent.com/fishdown/Icon/refs/heads/master/app/tianll.png
+category: 去广告
+http:
+  # Source pattern is https? with an optional port, so cover plain HTTP
+  # (force-http-engine) and HTTPS on any port (mitm), not just 80/443.
+  force-http-engine:
+    - '*.top:*'
+  mitm:
+    - '*.top:*'
+  url-rewrite:
+    - '^https?:\/\/[^\/\s]+\.top(?::\d+)?\/res\?s=Api-(?:site_conf|ads_list)(?:&.*)?$ - reject-dict'
